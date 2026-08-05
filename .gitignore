@@ -1,0 +1,7 @@
+# Temporary scripts
+server.ps1
+process_logo.ps1
+
+# System files
+.DS_Store
+Thumbs.db

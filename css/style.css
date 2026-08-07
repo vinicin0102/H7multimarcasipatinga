@@ -592,25 +592,43 @@ ul { list-style: none; }
   align-items: center;
 }
 
-/* Image with gold accent */
-.about__image-wrapper {
+/* Partners 2-Photo Split Grid */
+.about__partners-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
   position: relative;
+  z-index: 1;
 }
-.about__image-frame {
+
+.about__partner-frame {
   position: relative;
   border-radius: 6px;
   overflow: hidden;
   aspect-ratio: 3/4;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  transition: all var(--transition-slow);
+  background-color: var(--color-black-card);
 }
-.about__image {
+
+.about__partner-frame:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), var(--shadow-glow);
+}
+
+.about__partner-frame .about__image {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   transition: transform var(--transition-slow);
 }
-.about__image-frame:hover .about__image {
-  transform: scale(1.03);
+
+.about__partner-frame:hover .about__image {
+  transform: scale(1.05);
 }
+
 .about__image-accent {
   position: absolute;
   top: 1.5rem;
@@ -619,7 +637,7 @@ ul { list-style: none; }
   bottom: -1.5rem;
   border: 1px solid rgba(201,168,76,0.3);
   border-radius: 6px;
-  z-index: -1;
+  z-index: 0;
   transition: all var(--transition-slow);
 }
 .about__image-wrapper:hover .about__image-accent {
